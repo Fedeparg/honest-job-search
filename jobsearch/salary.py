@@ -20,7 +20,7 @@ from .posting import currency as currency_codes
 def load_salary():
     p = home() / "salary.json"
     if not p.exists():
-        raise InputError(f"no salary figures yet at {p}: run /onboard")
+        raise InputError(f"no salary figures yet at {p}: see `python3 -m jobsearch guide onboard`, step 5")
     cfg = json.loads(p.read_text(encoding="utf-8"))
     ask = cfg.get("ask") if isinstance(cfg, dict) else None
     table = ask.get("map", {}) if isinstance(ask, dict) else None

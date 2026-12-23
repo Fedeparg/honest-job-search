@@ -251,7 +251,7 @@ class CommandLine(Home):
 
     def test_new_profile(self):
         (self.home / "rules.json").unlink()
-        self.assertIn("/onboard", self.run_cli("jobsearch", "screen", POSTINGS, code=2))
+        self.assertIn("guide onboard", self.run_cli("jobsearch", "screen", POSTINGS, code=2))
         self.run_cli("jobsearch", "rules", "question", "on_call", "Is there on-call?")
         self.run_cli("jobsearch", "rules", "judgment", "nice", "Are they nice?")
         self.assertIn("invented example", self.run_cli("jobsearch", "rules", "try", json.dumps(rule())))

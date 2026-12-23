@@ -11,6 +11,11 @@
       "Bash(bun run .agents/skills/jobsch-search/cli/src/cli.ts:*)",
       "Bash(pdflatex:*)",
       "Bash(pdftotext:*)"
+    ],
+    "ask": [
+      "Bash(python3 -m jobsearch sources add:*)",
+      "Bash(python3 -m jobsearch sources import:*)",
+      "Bash(python3 -m jobsearch rules confirm:*)"
     ]
   }
 }

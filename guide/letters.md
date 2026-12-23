@@ -1,4 +1,4 @@
-# Cover letters
+# letters - cover letters
 
 Write one when the form requires it, or when the job is worth it and the form has a field. An email application is a letter
 too: the text goes in the body.

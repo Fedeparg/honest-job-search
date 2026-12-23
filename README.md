@@ -1,6 +1,7 @@
 # honest-job-search
 
-A job search assistant for [Claude Code](https://claude.com/claude-code) that you can check.
+A job search assistant that you can check. It runs inside the coding agent you already use: Claude Code, Codex, Gemini CLI,
+Cursor, or any other that can read files and run commands.
 
 You tell it what you want in a conversation. It turns that into rules you confirm one by one. From then on **a language
 model reads and writes, and code decides**: whether a posting passes your filters, which rule stopped it, and whether every
@@ -40,40 +41,41 @@ So each decision goes to whoever can answer for it:
 
 ## Start
 
-You need Claude Code. [Bun](https://bun.sh) runs the job portal searches, the
-[Claude in Chrome](https://claude.com/chrome) extension fills in forms, and LaTeX (`pdflatex`) makes the PDFs. The last three
-are optional.
-
-```bash
-claude
-```
+Open your agent in this folder and say:
 
 ```
-/onboard
+Help me look for a job.
 ```
 
-`/onboard` is a conversation. It asks what you do and what you would like to do, reads your CV if you have one, suggests job
+It reads [AGENTS.md](AGENTS.md), asks the code where you are and what can be done, and starts the first conversation. You need
+Python and an agent that runs commands on your computer; a chat page in a browser cannot. [Bun](https://bun.sh) runs the portal
+searches, a browser tool in your agent fills in the forms, and LaTeX (`pdflatex`) makes the PDFs. Those three are optional.
+
+The first conversation asks what you do and what you would like to do, reads your CV if you have one, suggests job
 titles you may not have thought of, and shows you a handful of real postings: would you apply, and why not? Your answers
 become the rules.
 
 ```
 you     I don't want places that ask for loads of experience.
-claude  Where is the line? Would you apply to one that asks for four years? And five?
+agent   Where is the line? Would you apply to one that asks for four years? And five?
 you     Four, maybe. Five is a waste of time. Well, unless they accept something equivalent.
-claude  "The years of experience asked must be at most 4. If not, it is out. Waived when the posting says 'or equivalent'.
+agent   "The years of experience asked must be at most 4. If not, it is out. Waived when the posting says 'or equivalent'.
          If the posting does not say, it stays in."
          With that, 2 of the 8 postings you just saw would go. Is that right?
 ```
 
-Then:
+Then ask for what you need, in your words:
 
-| Command | What it does |
+| You say | What happens |
 |---|---|
-| `/scrape` | searches the portals, reads each new posting, applies your rules, shows a shortlist and how many each rule dropped |
-| `/apply` | fills in the forms, writes the letters that are needed, shows you everything in one message, sends what you approve |
-| `/rules` | changes a rule, tries it on past postings, or explains why something was dropped |
+| "Look for new jobs" | it reads every place you follow, applies your rules, and shows a shortlist and how many postings each rule dropped |
+| "Apply to the first three" | it fills in the forms, writes the letters that are needed, shows you everything in one message, and sends what you approve |
+| "Four years is fine now" | it changes the rule, after showing what it would do to past postings |
+| "Why did you drop this one?" | the rule, the words in the posting, and what you said when you made it |
+| "Follow this company" | it adds its jobs page to the places it looks in |
 
-You can also ask for one thing: "prepare me for the interview on Thursday", "is this posting for me?".
+"Prepare me for the interview on Thursday" and "is this posting for me?" work too. In Claude Code there are also the shortcuts
+`/onboard`, `/scrape`, `/apply` and `/rules`.
 
 ## A rule
 
@@ -123,41 +125,66 @@ name that is not in it, with two jobs mixed into one claim, or with a phrase you
 - **`verify` does not understand sentences.** It catches a wrong figure, not a true fact told with too much enthusiasm. A
   second agent reads for that, and then you do.
 - **`posting_guard` finds the known ways** of hiding instructions in a page. Treat it as one layer.
+- **Your yes is recorded by the model.** It is told to add a rule only after you agree, and every change stays in the log with your
+  words, but code cannot know who typed them. `rules show` prints what is in force; look at it from time to time.
+- **The model matters.** The checks are the same with any of them, but a weak one reads postings worse, and what it misses is
+  not checked. It has been run with Claude Code; other agents get the same instructions through `AGENTS.md`, and reports of how
+  they do are welcome.
 - **It will not get you a job on its own,** and no result here is a claim that it does.
 
 ## Your data
 
 Everything about you is in `me/`, which git ignores, so a fork or a push does not include it. For a private history, run
-`git init` inside `me/`. The postings and your facts are processed by the model you use Claude Code with, and an application
+`git init` inside `me/`. The postings and your facts are processed by the model your agent uses, and an application
 goes to the employer you approved.
 
 It never creates accounts, types passwords, solves CAPTCHAs or writes to people for you. The portal searches read public
 pages at low volume and are meant for personal use; automated access may be against a site's terms, which is for you to check.
 
-## Job portals
+## Where it looks, and how to add more
 
-| Search | Market |
+You do not need to configure anything: tell the agent "follow this company", with a link, or "look on this site too".
+
+| Place | How |
 |---|---|
-| `linkedin-search` | any country, public listings |
-| `tecnoempleo-search` | Spain, tech |
-| `jobsch-search` | Switzerland (jobs.ch, jobup.ch) |
+| A company that uses Greenhouse, Lever, Ashby, Recruitee, Personio or Teamtailor | the address of its jobs page; the system behind it is recognised |
+| Any site with an RSS or Atom feed | the address of the feed |
+| LinkedIn (any country), Tecnoempleo (Spain, tech), jobs.ch and jobup.ch (Switzerland) | a search: words, place, days |
+| Another site or an API | the agent writes a small script in `me/sources/` |
+| An MCP server, an email, a posting you paste | the agent hands over the text |
 
-For another one, copy the structure of any of them, or save a posting in the format of
-[`job-collector.md`](.claude/agents/job-collector.md). Whatever brings the text (a feed, an email, an MCP server with a job
-search tool) the rest works the same.
+```bash
+python3 -m jobsearch sources add https://jobs.ashbyhq.com/acme --words "data,analyst"
+python3 -m jobsearch sources fetch --save me/inbox/today
+```
+
+A source is read once before it is saved, so one that does not work is not kept. All of them go through the same check for hidden
+text and the same rules.
+
+## For the agent
+
+An agent should not have to read the code to know what it can offer you. One command tells it:
+
+```bash
+python3 -m jobsearch guide           # where you are, what can be done, and the command for each thing
+python3 -m jobsearch guide sources   # one topic, step by step
+```
+
+The tests check that every command in that answer exists. The topics are plain text in [guide/](guide/), and you can change
+them. When nothing there does what you ask, `guide develop` says which file to change.
 
 ## What is inside
 
 ```
-.claude/commands/     /onboard, /scrape, /apply, /rules
-.claude/agents/       collector, reader, applier, letter reviewer
-.claude/skills/       how to judge, write and prepare interviews
+AGENTS.md             the instructions any agent reads first
+guide/                how to do each thing, step by step
 .agents/skills/       the three portal searches
-jobsearch/            rules, screening, decisions, score, salary, tracker
+jobsearch/            guide, sources, rules, screening, decisions, score, salary, tracker
 factbase/             facts, retrieval and the check of every sentence
 tools/                hidden-instruction guard, HTML to text
 examples/             the invented profile and postings of the demo
-me/                   yours; created by /onboard, ignored by git
+me/                   yours; created in the first conversation, ignored by git
+.claude/, GEMINI.md   shortcuts for those two agents; they only point to the guide
 ```
 
 Python uses only the standard library. Tests: `python3 -m unittest discover -s tests -t .`

@@ -65,7 +65,7 @@ def main():
 
     say("6. What to ask for", "Robin's own figure for Lisbon, kept inside the band the posting states.")
     run("jobsearch", "salary", "--city", "Lisbon", "--band-min", "42000", "--band-max", "50000")
-    print(f"\n{BOLD}Your turn:{OFF} open Claude Code in this folder and type /onboard\n")
+    print(f"\n{BOLD}Your turn:{OFF} open your coding agent in this folder and tell it: help me look for a job\n")
 
 
 if __name__ == "__main__":

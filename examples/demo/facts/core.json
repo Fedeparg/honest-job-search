@@ -51,6 +51,9 @@
       "deep learning in production"
     ]
   },
+  "wants": [
+    {"id": "next", "rule": "Wants models that people use every day, in a small team that reviews each other's work.", "source": "you, 2026-01-08"}
+  ],
   "writing": [],
   "global_do_not_say": {
     "rule": "Never in any text, whatever the facts cited.",

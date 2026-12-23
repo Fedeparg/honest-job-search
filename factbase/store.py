@@ -235,6 +235,7 @@ EMPTY_CORE = {
     "skills": [],
     "never_inflate": [],
     "honest_gaps": {"rule": "Never claim any of these.", "items": []},
+    "wants": [],
     "writing": [],
     "global_do_not_say": {"rule": "Never in any text, whatever the facts cited.", "items": [
         "expert", "extensive experience", "deep knowledge", "strong background", "proven track record",

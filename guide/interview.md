@@ -1,4 +1,4 @@
-# Interview preparation
+# interview - prepare one
 
 Read `me/companies/<company>/`: the posting, the reading, what was sent. The interviewer has the CV and the letter in front of
 them, so the preparation starts there.

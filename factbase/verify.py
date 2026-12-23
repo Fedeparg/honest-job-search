@@ -12,7 +12,7 @@ A draft cites the facts behind each sentence as [fact-id] (several as
       honest-gap lists, appears (curly apostrophes count as straight ones).
 What it cannot see is meaning: a true fact told with more than it says ("redesigned
 the whole process") passes when it adds no number, name or banned phrase.
-The letter-reviewer agent and the user read for that.
+The reviewer (guide/helpers/reviewer.md) and the user read for that.
 There is no exemption for sentences about the company: "your team is
 building X" cites nothing and fails (a), and core.json bans the usual
 phrasings outright. Rules in core.json's writing section say how to write,
@@ -39,7 +39,7 @@ PRONOUNS = {"I", "I'm", "I've", "I'd", "I'll", "My", "Me", "Yo", "Mi"}
 # Capitalised words a letter in another language says and an English fact says in
 # English; core.json's "translations" adds yours ({"Universidad": "university"}).
 TRANSLATIONS = {"universidad": "university", "universität": "university", "université": "university"}
-UNCITABLE_SECTIONS = {"writing", "honest_gaps", "global_do_not_say"}  # how to write and what not to say
+UNCITABLE_SECTIONS = {"wants", "writing", "honest_gaps", "global_do_not_say"}  # wishes, how to write, what not to say
 
 
 def _apos(s):

@@ -1,4 +1,4 @@
-"""python3 -m jobsearch <fields|rules|check|screen|decide|score|tier|salary|seen|track|guard> ..."""
+"""python3 -m jobsearch <guide|sources|fields|rules|check|screen|decide|score|tier|salary|seen|track|guard> ..."""
 
 import argparse
 import json
@@ -7,12 +7,15 @@ import sys
 from pathlib import Path
 
 from . import ROOT, home
+from . import guide as gu
 from . import rules as ru
 from . import screen as sc
 from . import seen as se
+from . import sources as so
 from . import tracker as tr
 from .posting import FIELDS, PER_YEAR, InputError, check_reading
 from .salary import load_salary, salary_ask
+from .score import DEFAULT as SCORE
 from .score import score, tier
 
 
@@ -41,6 +44,110 @@ def cmd_fields(a):
     print("Operations for a rule:")
     for op, (kinds, words) in ru.OPS.items():
         print(f"  {op:11s} {words} (on {', '.join(sorted(kinds))})")
+
+
+def cmd_guide(a):
+    if a.json:
+        print(gu.as_json())
+    elif a.topic:
+        print(gu.topic(a.topic))
+        if a.part:
+            print(f"\n(The person asked for this part only: {' '.join(a.part)})")
+    else:
+        print(gu.index())
+    return 0
+
+
+def _source(a):
+    """The source `sources add` describes, from its options."""
+    def many(x):
+        return [w.strip() for w in x.split(",") if w.strip()] if x else None
+    ways = [k for k in ("address", "portal", "script", "by_hand") if getattr(a, k)]
+    if len(ways) != 1:
+        raise InputError("give one of: an address, --portal, --script or --by-hand (`python3 -m jobsearch guide sources`)")
+    s = {"query": a.query, "location": a.location, "days": a.days, "words": many(a.words), "places": many(a.places), "limit": a.limit}
+    if a.address:
+        found = so.detect(a.address)
+        if not found:
+            raise InputError(f"nothing known behind {a.address}. Look at the page for a link to where its jobs are listed and add "
+                             "that address, or see the other ways with `python3 -m jobsearch guide sources`")
+        s = {**found, **({"url": a.address} if found["kind"] == "lever" and ".eu." in a.address else {}), **s}
+        name = found.get("board") or found["url"].split("//")[-1].removeprefix("www.").split("/")[0]
+    elif a.portal:
+        s, name = {"kind": "portal", "portal": a.portal, **s}, f"{a.portal.removesuffix('-search')} {a.query or ''} {a.location or ''}"
+    elif a.script:
+        s, name = {"kind": "script", "file": a.script, **s}, a.script.removesuffix(".py")
+    else:
+        s, name = {"kind": "by-hand", "how": a.by_hand, **s}, " ".join(a.by_hand.split()[:4])
+    return {"id": a.id or so.slug(name), **{k: v for k, v in s.items() if v is not None}}
+
+
+def _report(results):
+    for r in results:
+        print(f"{r['source']}: {r['found']} there, {r['other_words_or_places']} with other words or places, "
+              f"{r['seen']} already seen, {len(r['saved'])} saved"
+              + (f", {r['left_for_next_time']} left for next time (--limit)" if r["left_for_next_time"] else ""))
+        for k in ("saved", "warnings", "errors"):
+            for x in r[k]:
+                print(f"  {k.removesuffix('s') if k != 'saved' else 'saved'}: {x}")
+
+
+def cmd_sources(a):
+    if a.action is None:
+        rows = so.load()
+        print("\n".join("- " + so.say(s) for s in rows) if rows else "no sources yet")
+        print("\nPortals to search: " + ", ".join(so.portals()))
+        print("Companies: the address of their jobs page. How to add anything: `python3 -m jobsearch guide sources`")
+        return 0
+    if a.action == "remove":
+        so.remove(a.id)
+        print(f"removed {a.id}")
+        return 0
+    if a.action == "add":
+        s = _source(a)
+        found = so.add(s, a.replace)
+        print(f"saved {so.say(s)}")
+        if found is None:
+            return 0
+        mine = [j for j in found if so.wanted(s, j)]
+        print(f"it has {len(found)} postings now, {len(mine)} of them with your words and places")
+        if found and not mine:
+            print("none today with those words and places. Some it has, to see whether the words are right:")
+        elif not found:
+            print("nothing today: open the address and check that it is the right one")
+        for j in (mine or found)[:5]:
+            print(f"  {j['title']} at {j.get('company') or '?'}, {j.get('location') or 'place not stated'}")
+        return 0
+    folder = Path(a.save).resolve()
+    inside = [(home() / d).resolve() for d in ("inbox", "companies")]
+    if not any(folder == d or d in folder.parents for d in inside):
+        raise InputError(f"--save must be a folder inside {inside[0]} or {inside[1]}")
+    if a.action == "import":
+        raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+        results = [so.collect({"id": a.source}, so.items(json.loads(raw)), folder, a.limit or 1000, a.again)]
+        _report(results)
+        return 1 if results[0]["errors"] else 0
+    rows = so.load()
+    unknown = set(a.ids) - {s["id"] for s in rows}
+    if unknown or not rows:
+        raise InputError(f"no source {', '.join(sorted(unknown)) or 'at all'}: `python3 -m jobsearch sources` lists them")
+    results, failed, by_hand = [], [], []
+    for s in rows:
+        if a.ids and s["id"] not in a.ids:
+            continue
+        if s["kind"] == "by-hand":
+            by_hand.append(s)
+            continue
+        try:
+            results.append(so.collect(s, so.listing(s), folder, a.limit or s.get("limit", 25)))
+        except InputError as e:
+            failed.append(f"{s['id']}: {e}")
+    _report(results)
+    for x in failed:
+        print(f"FAILED {x}")
+    for s in by_hand:
+        print(f"YOURS  {s['id']}: {s['how']} (then `sources import`)")
+    return 1 if failed else 0
 
 
 def pay_notes(cfg):
@@ -101,6 +208,15 @@ def cmd_rules(a):
     if a.action == "remove":
         gone = ru.remove(a.id)
         print(f"removed {a.id}: {gone.get('text') or ru.say(gone)}")
+        return 0
+    if a.action == "set" and a.value is None:
+        cfg = ru.load_or_empty()
+        now = {**SCORE, **(cfg.get("score") or {})} if a.name == "score" else cfg.get(a.name)
+        print(f"{a.name} is now: {json.dumps(now)}")
+        return 0
+    if a.action == "set":
+        ru.set_option(a.name, a.value if a.name == "currency" else read_json(a.value))
+        print(f"{a.name}: {a.value}")
         return 0
     if a.action == "question":
         ru.add_question(a.name, a.text)
@@ -248,6 +364,42 @@ def cmd_track(a):
 def build():
     ap = argparse.ArgumentParser(prog="python3 -m jobsearch")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("guide", help="START HERE: where the person is, what can be done and how")
+    p.add_argument("topic", nargs="?")
+    p.add_argument("part", nargs="*", help="a part of the topic, in words")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_guide)
+
+    p = sub.add_parser("sources", help="where postings come from: list, add, remove, fetch, import", description=so.__doc__,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.set_defaults(fn=cmd_sources)
+    s = p.add_subparsers(dest="action")
+    q = s.add_parser("add", help="read a source once and, if it works, keep it")
+    q.add_argument("address", nargs="?", help="a company's jobs page, or a feed")
+    q.add_argument("--portal", help="one of: " + ", ".join(so.portals()))
+    q.add_argument("--script", metavar="FILE.py", help="a script in <home>/sources/ that prints postings as JSON")
+    q.add_argument("--by-hand", metavar="HOW", help="what you, the agent, have to do each time")
+    q.add_argument("--query", help="words to search, on a portal")
+    q.add_argument("--location", help="place to search, on a portal")
+    q.add_argument("--days", type=int, help="posted in the last N days, on a portal")
+    q.add_argument("--words", help="keep only titles with one of these, separated by commas")
+    q.add_argument("--places", help="keep only these places, separated by commas; a posting with no place stays")
+    q.add_argument("--limit", type=int, help="most postings to save each time (default 25)")
+    q.add_argument("--id", help="a short name; made up from the rest when missing")
+    q.add_argument("--replace", action="store_true")
+    q = s.add_parser("remove")
+    q.add_argument("id")
+    q = s.add_parser("fetch", help="save the new postings of every source, or of some")
+    q.add_argument("ids", nargs="*")
+    q.add_argument("--save", required=True, metavar="FOLDER")
+    q.add_argument("--limit", type=int)
+    q = s.add_parser("import", help="save postings you already have, as JSON: title, company, location, url, text or html")
+    q.add_argument("file", help="JSON file, or - for stdin")
+    q.add_argument("--save", required=True, metavar="FOLDER")
+    q.add_argument("--again", action="store_true", help="save them even if they were seen before")
+    q.add_argument("--from", dest="source", default="import", metavar="WHERE", help="where they came from, in a word")
+    q.add_argument("--limit", type=int)
+
     sub.add_parser("fields", help="what can be read in a posting and what a rule can use").set_defaults(fn=cmd_fields)
 
     p = sub.add_parser("rules", help="your rules: show, try, add, remove, check, confirm, question, judgment")
@@ -264,6 +416,10 @@ def build():
             q.add_argument("--replace", action="store_true")
     q = s.add_parser("remove")
     q.add_argument("id")
+    q = s.add_parser("set", help="currency, exchange rates, or the weights of the score")
+    q.add_argument("name", choices=("currency", "rates", "score"))
+    q.add_argument("value", nargs="?", help="EUR; '{\"USD\": 0.9}'; '{\"shortlist_at\": 50}'. Without it, show what there is and "
+                                            "change nothing; '{}' goes back to the default")
     q = s.add_parser("question", help="add a yes/no question every posting is asked, so a rule can use it")
     q.add_argument("name")
     q.add_argument("text")

@@ -1,4 +1,4 @@
-# Writing in the person's name
+# writing - anything written in the person's name
 
 These are defaults. `me/voice.md` wins wherever it says something else.
 

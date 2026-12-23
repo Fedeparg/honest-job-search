@@ -47,7 +47,7 @@ OPS = {
     "only": ({LIST}, "may only include:"),
     "any_of": ({LIST}, "must include one of:"),
     "excludes": ({LIST}, "must not include any of:"),
-    "is": ({BOOL}, "must be yes or no"),
+    "is": ({BOOL}, "must be yes or no, written true or false"),
 }
 ANY = "any"
 OTHERWISE = ("reject", "person_only", "flag")
@@ -144,7 +144,8 @@ def _value_errors(rule, kind):
     else:
         parts = [v]
     if not all(one(p) for p in parts):
-        errs.append(f"value {v!r} does not fit {op!r}")
+        need = {"at_most": "a number", "at_least": "a number", "is": "true or false"}.get(op, 'a list, like ["a", "b"]')
+        errs.append(f"value {v!r} does not fit {op!r}, which takes {need}")
     elif kind == CHOICE:
         bad = [x for p in parts for x in p if x not in FIELDS[rule["field"]][2]]
         if bad:
@@ -257,7 +258,7 @@ def validate(cfg):
 def load(unconfirmed_ok=False):
     p = path()
     if not p.exists():
-        raise InputError(f"no rules yet at {p}: run /onboard, or `python3 -m jobsearch rules add`")
+        raise InputError(f"no rules yet at {p}: start with `python3 -m jobsearch guide onboard`")
     try:
         cfg = {**EMPTY, **json.loads(p.read_text(encoding="utf-8"))}
     except json.JSONDecodeError as e:
@@ -337,6 +338,26 @@ def remove(rule_id):
     cfg["judgment"] = [j for j in cfg["judgment"] if j not in gone]
     save(cfg, "remove", gone[0])
     return gone[0]
+
+
+def set_option(name, value):
+    """currency, rates or score: how things are counted, not what is filtered."""
+    if name not in ("currency", "rates", "score"):
+        raise InputError("only currency, rates and score are set; for a filter use `rules add`")
+    cfg = load_or_empty()
+    if value in ({}, ""):  # back to how it comes
+        cfg.pop(name, None)
+        return save(cfg, "set", {name: None})
+    if name == "score":
+        from .score import DEFAULT, score
+        if not isinstance(value, dict) or set(value) - set(DEFAULT):
+            raise InputError(f"score takes {', '.join(DEFAULT)}, like {json.dumps(DEFAULT)}")
+        merged = {**DEFAULT, **value}
+        if set(merged["weights"]) != set(DEFAULT["weights"]) or not set(merged["odds"]) <= set(merged["weights"]):
+            raise InputError(f"the marks are {', '.join(DEFAULT['weights'])}")
+        score(dict.fromkeys(DEFAULT["weights"], 50), merged)
+    cfg[name] = value
+    save(cfg, "set", {name: value})
 
 
 def add_question(name, text):

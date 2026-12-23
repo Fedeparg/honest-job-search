@@ -1,4 +1,4 @@
-# The CV
+# cv - the CV
 
 **One CV for every application,** by default. A CV rewritten for each posting multiplies the chances of a wrong claim, and
 tends to read like the posting. The letter is where the job shows. A person who wants two versions (two professions, say)

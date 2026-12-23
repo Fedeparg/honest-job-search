@@ -13,9 +13,9 @@ What comes from ai-job-search, and what changed:
 | `.agents/skills/linkedin-search/` | ai-job-search, almost as is |
 | `tools/posting_guard.py`, `tools/page_decode.py` | ai-job-search; one more instruction pattern, other folders |
 | `.agents/skills/tecnoempleo-search/`, `.agents/skills/jobsch-search/` | written for this fork, on the structure of the portal skills in ai-job-search, which credits [Mikkel Krogholm's skills](https://github.com/mikkelkrogsholm/skills) (MIT) |
-| `/onboard` | new, taking the original `/setup` as its starting point |
-| `/scrape`, `/apply`, the skills and the agents in `.claude/` | rewritten |
-| `jobsearch/` (rules, screening, decisions, score, salary, tracker), `factbase/`, `demo.py`, `tools/html_to_text.py`, the examples, the templates | new |
+| `guide/onboard.md` | new, taking the original `/setup` as its starting point |
+| `guide/scrape.md`, `guide/apply.md`, the other texts of `guide/` | rewritten |
+| `AGENTS.md`, `jobsearch/` (guide, sources, rules, screening, decisions, score, salary, tracker), `factbase/`, `demo.py`, `tools/html_to_text.py`, the examples, the templates | new |
 
 The MIT licence of the original, with its copyright line, is in [LICENSE](LICENSE) and covers this project too.
 
