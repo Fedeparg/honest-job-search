@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m jobsearch:*)",
+      "Bash(python3 -m factbase:*)",
+      "Bash(python3 -I tools/html_to_text.py:*)",
+      "Bash(python3 -I tools/posting_guard.py:*)",
+      "Bash(python3 demo.py:*)",
+      "Bash(bun run .agents/skills/linkedin-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/tecnoempleo-search/cli/src/cli.ts:*)",
+      "Bash(bun run .agents/skills/jobsch-search/cli/src/cli.ts:*)",
+      "Bash(pdflatex:*)",
+      "Bash(pdftotext:*)"
+    ]
+  }
+}

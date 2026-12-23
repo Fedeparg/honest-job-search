@@ -1,0 +1,26 @@
+[
+  {
+    "id": "harbourline",
+    "name": "Harbourline Logistics",
+    "kind": "job",
+    "period": "Mar 2023 - Dec 2025",
+    "role": "Data Scientist",
+    "source": "cv.pdf"
+  },
+  {
+    "id": "northbridge",
+    "name": "University of Northbridge",
+    "kind": "education",
+    "period": "2020 - 2022",
+    "role": "MSc in Statistics",
+    "source": "cv.pdf"
+  },
+  {
+    "id": "tram-times",
+    "name": "tram-times",
+    "kind": "project",
+    "period": "2025",
+    "role": "only author",
+    "source": "github.com/example/tram-times README"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "title": {"value": "Machine Learning Engineer", "quote": "Machine Learning Engineer"},
+  "company": {"value": "Tidewater Analytics", "quote": "Tidewater Analytics"},
+  "city": {"value": "Lisbon", "quote": "hybrid work from our Lisbon office"},
+  "countries": {"value": ["Portugal"], "quote": "our Lisbon office"},
+  "work_mode": {"value": "hybrid", "quote": "hybrid work from our Lisbon office"},
+  "contract": {"value": "permanent", "quote": "A permanent contract"},
+  "years_required": {"value": 2, "quote": "At least 2 years of experience with Python and machine learning"},
+  "salary_min": {"value": 42000, "quote": "42,000 - 50,000 EUR a year"},
+  "salary_max": {"value": 50000, "quote": "42,000 - 50,000 EUR a year"},
+  "salary_currency": {"value": "EUR", "quote": "42,000 - 50,000 EUR a year"},
+  "languages_required": {"value": ["English"], "quote": "Fluent English"},
+  "skills_required": {"value": ["Python", "SQL"], "quote": ["experience with Python and machine learning", "SQL"]},
+  "on_call": null
+}

@@ -1,0 +1,10 @@
+{
+  "title": {"value": "AI Engineer", "quote": "AI Engineer"},
+  "company": {"value": "Vexthrum Consulting", "quote": "Vexthrum Consulting"},
+  "city": {"value": "Porto", "quote": "a team of twelve in Porto, on-site"},
+  "countries": {"value": ["Portugal"], "quote": "Porto"},
+  "work_mode": {"value": "on-site", "quote": "in Porto, on-site"},
+  "years_required": {"value": 7, "quote": ["Experience: 3 years", "more than seven years building software"]},
+  "languages_required": {"value": ["English", "Portuguese"], "quote": "English and Portuguese"},
+  "on_call": null
+}

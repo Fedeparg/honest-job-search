@@ -1,0 +1,10 @@
+{
+  "title": {"value": "Data Scientist (m/w/d)", "quote": "Data Scientist (m/w/d)"},
+  "company": {"value": "Nimbus Harbor", "quote": "Nimbus Harbor"},
+  "countries": {"value": ["Portugal", "Germany"], "quote": "Work remotely from Portugal or Germany"},
+  "work_mode": {"value": "remote", "quote": "Work remotely from Portugal or Germany"},
+  "years_required": {"value": 2, "quote": "2-3 Jahre Erfahrung mit Python"},
+  "salary_max": {"value": 65000, "quote": "bis 65.000 EUR im Jahr"},
+  "languages_required": {"value": ["German", "English"], "quote": "Deutsch C1) und Englisch"},
+  "on_call": null
+}

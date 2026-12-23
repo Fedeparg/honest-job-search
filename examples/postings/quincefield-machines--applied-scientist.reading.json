@@ -1,0 +1,10 @@
+{
+  "title": {"value": "Applied Scientist, Yield Forecasting", "quote": "Applied Scientist, Yield Forecasting"},
+  "company": {"value": "Quincefield Machines", "quote": "Quincefield Machines"},
+  "city": {"value": "Lisbon", "quote": "Lisbon, hybrid"},
+  "countries": {"value": ["Portugal"], "quote": "Lisbon, hybrid"},
+  "work_mode": {"value": "hybrid", "quote": "Lisbon, hybrid"},
+  "years_required": {"value": 5, "quote": "5 years of experience in forecasting"},
+  "salary_max": {"value": 4000, "period": "month", "quote": "Up to 4,000 EUR a month"},
+  "on_call": {"value": true, "quote": "The team is on call one week in six during the harvest."}
+}

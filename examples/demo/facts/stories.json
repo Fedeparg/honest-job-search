@@ -1,0 +1,26 @@
+[
+  {
+    "id": "story-holidays",
+    "context": "harbourline",
+    "title": "The forecast nobody trusted on holidays",
+    "thread": "Planners ignored the forecast around holidays because it was wrong on exactly those days. Robin spent a week with the dispatchers, learned which local fairs moved the numbers, and added them. The planners went back to using it.",
+    "use_for": "forecasting, machine learning, work close to users",
+    "fact_ids": [
+      "harbourline-forecast",
+      "harbourline-holidays",
+      "harbourline-error",
+      "harbourline-depots"
+    ]
+  },
+  {
+    "id": "story-tram",
+    "context": "tram-times",
+    "title": "A page for a late tram",
+    "thread": "Robin built a small page that says how late the next tram will be, directing Claude Code and reviewing what it wrote.",
+    "use_for": "side projects, building with AI tools",
+    "fact_ids": [
+      "tram-times-what",
+      "tram-times-claude"
+    ]
+  }
+]

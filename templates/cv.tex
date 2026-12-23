@@ -1,0 +1,41 @@
+% A plain CV that people and applicant tracking systems can both read. Compile with pdflatex.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\DisableLigatures[f]{encoding=*,family=*}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.6ex}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% \entry{title}{dates}{organisation}{place}; write dates with a plain hyphen
+\newcommand{\entry}[4]{\textbf{#1}\hfill #2\par\textit{#3}\hfill\textit{#4}\par\vspace{1pt}}
+
+\begin{document}
+{\centering{\LARGE Your Name}\par\vspace{3pt}
+{\small \href{mailto:you@example.com}{you@example.com} \textbar{} City, Country}\par}
+
+\section{Experience}
+\entry{Job title}{Mar 2023 - Dec 2025}{Employer}{City}
+\begin{itemize}
+  \item What the thing is, who used it and what changed, with the tools inside the sentence.
+\end{itemize}
+
+\section{Projects}
+\entry{Project}{2025}{What it is}{}
+
+\section{Education}
+\entry{Degree}{2020 - 2022}{University}{City}
+
+\section{Skills}
+Tools you have worked with, and languages.
+\end{document}

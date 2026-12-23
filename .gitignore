@@ -1,0 +1,18 @@
+# Everything about you lives here and never reaches this repo.
+# For a private history of it, run `git init` inside me/.
+/me/
+
+node_modules/
+bun.lock
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+*.aux
+*.log
+*.out
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+.claude/projects/

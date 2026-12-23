@@ -1,0 +1,11 @@
+{
+  "title": {"value": "Data Scientist", "quote": "Data Scientist"},
+  "company": {"value": "Quillfeather Labs", "quote": "Quillfeather Labs"},
+  "city": {"value": "Lisbon", "quote": "On-site in Lisbon"},
+  "countries": {"value": ["Portugal"], "quote": "On-site in Lisbon"},
+  "work_mode": {"value": "on-site", "quote": "On-site in Lisbon"},
+  "years_required": {"value": 3, "quote": "We ask for 3 years of experience"},
+  "salary_max": {"value": 90000, "quote": "the salary is 90,000 EUR"},
+  "languages_required": {"value": ["English", "Portuguese"], "quote": "English and Portuguese"},
+  "on_call": null
+}

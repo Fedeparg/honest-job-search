@@ -1,0 +1,127 @@
+{
+  "currency": "EUR",
+  "questions": {
+    "on_call": "Does the job include on-call shifts?"
+  },
+  "rules": [
+    {
+      "id": "max-years",
+      "field": "years_required",
+      "op": "at_most",
+      "value": 4,
+      "otherwise": "reject",
+      "because": "I have three years. Four is a stretch I would try, five is a waste of everybody's time.",
+      "examples": {
+        "passes": 4,
+        "fails": 5
+      },
+      "confirmed": "2026-01-08",
+      "unless": [
+        "or equivalent",
+        "or an equivalent"
+      ]
+    },
+    {
+      "id": "my-languages",
+      "field": "languages_required",
+      "op": "only",
+      "value": [
+        "English",
+        "Portuguese"
+      ],
+      "otherwise": "reject",
+      "because": "English and Portuguese, nothing else.",
+      "examples": {
+        "passes": [
+          "English"
+        ],
+        "fails": [
+          "English",
+          "German"
+        ]
+      },
+      "confirmed": "2026-01-08"
+    },
+    {
+      "id": "where",
+      "field": "countries",
+      "op": "any_of",
+      "value": [
+        "Portugal"
+      ],
+      "otherwise": "reject",
+      "because": "I am staying in Portugal.",
+      "examples": {
+        "passes": [
+          "Portugal",
+          "Germany"
+        ],
+        "fails": [
+          "Germany"
+        ]
+      },
+      "confirmed": "2026-01-08"
+    },
+    {
+      "id": "pay-floor",
+      "field": "salary_max",
+      "op": "at_least",
+      "value": {
+        "by": "city",
+        "map": {
+          "Lisbon": 38000
+        },
+        "default": 34000
+      },
+      "otherwise": "reject",
+      "because": "Lisbon rents are what they are. Elsewhere I can live on less.",
+      "examples": {
+        "passes": 34000,
+        "fails": 33000
+      },
+      "confirmed": "2026-01-08"
+    },
+    {
+      "id": "no-senior-titles",
+      "field": "title",
+      "op": "lacks_word",
+      "value": [
+        "senior",
+        "staff",
+        "principal",
+        "lead",
+        "head"
+      ],
+      "otherwise": "person_only",
+      "because": "I would not get past the first filter, unless somebody puts in a word for me.",
+      "examples": {
+        "passes": "Mid-Senior Data Scientist",
+        "fails": "Senior Data Scientist"
+      },
+      "confirmed": "2026-01-08",
+      "exempt": [
+        "mid-senior"
+      ]
+    },
+    {
+      "id": "on-call",
+      "field": "on_call",
+      "op": "is",
+      "value": false,
+      "otherwise": "flag",
+      "because": "I can live with it, but I want to know before I apply.",
+      "examples": {
+        "passes": false,
+        "fails": true
+      },
+      "confirmed": "2026-01-08"
+    }
+  ],
+  "judgment": [
+    {
+      "id": "close-to-users",
+      "text": "Does the team talk to the people who use what it builds?",
+      "because": "The best part of my last job was sitting with the drivers."
+    }
+  ]
+}

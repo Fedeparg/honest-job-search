@@ -1,0 +1,19 @@
+{
+  "name": "tecnoempleo-cli",
+  "version": "1.0.0",
+  "description": "CLI for searching tech/IT jobs on tecnoempleo.com (Spain) — no authentication, zero runtime dependencies. Personal use only.",
+  "type": "module",
+  "main": "src/cli.ts",
+  "bin": {
+    "tecnoempleo-search": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/bun": "latest"
+  }
+}

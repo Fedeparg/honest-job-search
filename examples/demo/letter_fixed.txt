@@ -1,0 +1,7 @@
+Dear Tidewater team,
+I'm a data scientist, and at Harbourline Logistics I built the forecast that planners used to decide how many vans to send out [harbourline-forecast].
+Holidays were our worst days too, so I spent a week with the dispatchers and added the local fairs they already knew about [harbourline-holidays].
+The average error went from 21% to 12%, measured on the last three months of 2024 [harbourline-error].
+I can start two weeks after signing [core:start].
+Best regards,
+Robin Vega

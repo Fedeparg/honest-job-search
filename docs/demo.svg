@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942 504" width="942" height="504" role="img" aria-label="Terminal: the screen command applied to three invented postings">
+<rect width="942" height="504" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/><circle cx="62" cy="20" r="6" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,DejaVu Sans Mono,Liberation Mono,monospace" font-size="13" xml:space="preserve">
+<text x="24" y="56" fill="#8b949e">$ python3 -m jobsearch screen nimbus-harbor.md quincefield-machines.md quillfeather-labs.md</text>
+<text x="24" y="96" fill="#ff7b72" font-weight="700">REJECT  Data Scientist (m/w/d) at Nimbus Harbor  (decided by: my-languages)</text>
+<text x="24" y="116" fill="#c9d1d9">  ok      max-years: years_required = 2</text>
+<text x="24" y="136" fill="#ff7b72">  OUT     my-languages: languages_required = German, English, your rule says may only include: English, Portuguese</text>
+<text x="24" y="156" fill="#79c0ff">          the posting says: &quot;Deutsch C1) und Englisch&quot;</text>
+<text x="24" y="176" fill="#c9d1d9">  ok      pay-floor: salary_max = 65,000</text>
+<text x="24" y="196" fill="#c9d1d9">  unknown on-call: the posting does not state on_call</text>
+<text x="24" y="236" fill="#7ee787" font-weight="700">PASS  Applied Scientist, Yield Forecasting at Quincefield Machines</text>
+<text x="24" y="256" fill="#e3b341">  waived  max-years: years_required = 5, your rule says at most 4; the posting says &#x27;or an equivalent&#x27;</text>
+<text x="24" y="276" fill="#79c0ff">          the posting says: &quot;5 years of experience in forecasting&quot;</text>
+<text x="24" y="296" fill="#c9d1d9">  unknown my-languages: the posting does not state languages_required</text>
+<text x="24" y="316" fill="#c9d1d9">  ok      pay-floor: salary_max = 48,000</text>
+<text x="24" y="336" fill="#e3b341">  WARN    on-call: on_call = yes, your rule says no</text>
+<text x="24" y="356" fill="#79c0ff">          the posting says: &quot;The team is on call one week in six during the harvest.&quot;</text>
+<text x="24" y="396" fill="#7ee787" font-weight="700">PASS  Data Scientist at Quillfeather Labs</text>
+<text x="24" y="416" fill="#c9d1d9">  ok      max-years: years_required = 3</text>
+<text x="24" y="436" fill="#c9d1d9">  ok      my-languages: languages_required = English, Portuguese</text>
+<text x="24" y="456" fill="#d2a8ff">  unknown pay-floor: the quote is not in the posting: &#x27;the salary is 90,000 EUR&#x27;</text>
+<text x="24" y="476" fill="#c9d1d9">  unknown on-call: the posting does not state on_call</text>
+</g></svg>

@@ -1,0 +1,11 @@
+{
+  "currency": "EUR",
+  "ask": {
+    "map": {
+      "Lisbon": 44000
+    },
+    "default": 39000
+  },
+  "floor": 34000,
+  "contractor_factor": 1.25
+}

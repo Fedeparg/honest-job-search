@@ -1,0 +1,32 @@
+% Cover letter. Compile with pdflatex. One page.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\newcommand{\sendername}{Your Name}
+\newcommand{\sendercontact}{\href{mailto:you@example.com}{you@example.com}}
+
+\begin{document}
+{\centering{\LARGE \sendername}\par\vspace{3pt}{\small \sendercontact}\par}
+\vspace{1.2em}
+\hfill\today
+
+Dear [team or name],
+
+[What you are, the role, one fact that bears on it.]
+
+[The story closest to their problem.]
+
+[When you can start, and an ordinary next step.]
+
+Best regards,
+
+\sendername
+\end{document}

@@ -1,0 +1,65 @@
+{
+  "about": "Always loaded, never retrieved. Each rule is {id, rule, source}.",
+  "github_user": "",
+  "identity": [
+    {
+      "id": "name",
+      "rule": "Name: Robin Vega.",
+      "source": "you, 2026-01-08"
+    },
+    {
+      "id": "location",
+      "rule": "Lives in Lisbon, Portugal. EU citizen.",
+      "source": "you, 2026-01-08"
+    },
+    {
+      "id": "contact",
+      "rule": "Email: robin@example.com.",
+      "source": "you, 2026-01-08"
+    }
+  ],
+  "form_defaults": [
+    {
+      "id": "start",
+      "rule": "Can start two weeks after signing.",
+      "source": "you, 2026-01-08"
+    },
+    {
+      "id": "years-python",
+      "rule": "Years with Python: 5. Years in industry: 3.",
+      "source": "you, 2026-01-08"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skills",
+      "rule": "Python, SQL, LightGBM, PostgreSQL, Git.",
+      "source": "you, 2026-01-08"
+    }
+  ],
+  "never_inflate": [
+    {
+      "id": "team",
+      "rule": "Robin was one of four at Harbourline and never managed anybody.",
+      "source": "you, 2026-01-08"
+    }
+  ],
+  "honest_gaps": {
+    "rule": "Never claim any of these.",
+    "items": [
+      "Kubernetes",
+      "deep learning in production"
+    ]
+  },
+  "writing": [],
+  "global_do_not_say": {
+    "rule": "Never in any text, whatever the facts cited.",
+    "items": [
+      "expert",
+      "passionate",
+      "proven track record",
+      "extensive experience",
+      "your mission"
+    ]
+  }
+}
